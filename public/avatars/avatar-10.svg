@@ -19,8 +19,8 @@
 <line x1="60" y1="18" x2="60" y2="32" stroke="#5b6b80" stroke-width="3"/>
 <circle cx="60" cy="15" r="5.5" fill="#ff5a6e" class="glow"/>
 <circle cx="24" cy="62" r="6" fill="#5b6b80"/><circle cx="96" cy="62" r="6" fill="#5b6b80"/>
-<rect x="26" y="30" width="68" height="62" rx="16" fill="#9fb3c8"/>
-<rect x="33" y="40" width="54" height="40" rx="10" fill="#1e2a3a"/>
+<path d="M60 30 C80 30 93 32 94 50 C95 66 93 88 80 91 C70 93 50 93 40 91 C27 88 25 66 26 50 C27 32 40 30 60 30Z" fill="#9fb3c8"/>
+<path d="M60 40 C78 40 87 41 87 56 C87 72 84 80 60 80 C36 80 33 72 33 56 C33 41 42 40 60 40Z" fill="#1e2a3a"/>
 <g class="e"><rect x="42" y="51" width="11" height="11" rx="3.5" fill="#5ef0ff"/><rect x="67" y="51" width="11" height="11" rx="3.5" fill="#5ef0ff"/></g>
 <g class="talk"><path d="M50 70 h20" stroke="#5ef0ff" stroke-width="3" stroke-linecap="round"/></g>
 </g>

@@ -17,7 +17,7 @@
 <ellipse cx="60" cy="128" rx="42" ry="30" fill="#8b5a3c"/>
 <g class="earL"><circle cx="25" cy="62" r="12" fill="#8b5a3c"/><circle cx="25" cy="62" r="7" fill="#f0c9a0"/></g>
 <g class="earR"><circle cx="95" cy="62" r="12" fill="#8b5a3c"/><circle cx="95" cy="62" r="7" fill="#f0c9a0"/></g>
-<circle cx="60" cy="62" r="33" fill="#8b5a3c"/>
+<path d="M60 29 C78 29 90 40 92 56 C94 74 82 94 60 95 C38 94 26 74 28 56 C30 40 42 29 60 29Z" fill="#8b5a3c"/>
 <g class="tuft"><path d="M54 31 Q57 20 62 24 Q66 18 68 30 Z" fill="#6e432b"/></g>
 <path d="M60 46 C50 36 34 42 37 58 C30 66 36 90 60 90 C84 90 90 66 83 58 C86 42 70 36 60 46 Z" fill="#f0c9a0"/>
 <g class="e"><circle cx="49" cy="57" r="5" fill="#1d1d2b"/><circle cx="50.75" cy="55.25" r="1.6" fill="#fff"/><circle cx="71" cy="57" r="5" fill="#1d1d2b"/><circle cx="72.75" cy="55.25" r="1.6" fill="#fff"/></g>
