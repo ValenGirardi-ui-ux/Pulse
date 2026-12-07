@@ -253,6 +253,7 @@ function rowSummary(monitor: MonitorView, t: ReturnType<typeof useT>) {
   }
   const c = monitor.server;
   if (!c) return t("Waiting for the first check…", "Esperando la primera comprobación…");
+  if (c.notFound) return t("Address not found: check how it's written", "No se encontró la dirección: revisá cómo está escrita");
   if (!c.reachable) return t("No open ports respond", "Ningún puerto responde");
   const open = c.ports.filter((p) => p.open).length;
   return t(`${c.latencyMs} ms · ${open} of ${c.ports.length} ports open`, `${c.latencyMs} ms · ${open} de ${c.ports.length} puertos abiertos`);
