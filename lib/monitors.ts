@@ -72,7 +72,15 @@ function tcpConnect(host: string, port: number): Promise<{ open: boolean; ms: nu
 }
 
 async function checkServer(host: string, ports: number[]): Promise<CheckResult> {
-  await assertPublic(new URL(`http://${host}/`));
+  try {
+    await assertPublic(new URL(`http://${host}/`));
+  } catch (error) {
+    if (error instanceof BlockedAddressError) throw error;
+    // The name doesn't resolve (a typo, or a domain that doesn't exist): save it as offline instead of leaving
+    // the monitor stuck on "Checking" forever.
+    const result: ServerResult = { reachable: false, latencyMs: null, ports: ports.map((port) => ({ port, open: false })), error: "dns" };
+    return { type: "server", status: "Offline", ok: false, responseMs: null, result };
+  }
   const results = await Promise.all(ports.filter((p) => ALLOWED_PORTS.includes(p)).slice(0, MAX_PORTS).map(async (port) => ({ port, ...(await tcpConnect(host, port)) })));
   const open = results.filter((r) => r.open);
   const latencyMs = open.length ? Math.min(...open.map((r) => r.ms ?? Infinity)) : null;

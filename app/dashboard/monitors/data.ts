@@ -15,6 +15,8 @@ export type ServerChecks = {
   reachable: boolean;
   latencyMs: number | null;
   ports: { port: number; open: boolean }[];
+  /** The address doesn't exist on the internet (it didn't resolve). */
+  notFound?: boolean;
 };
 
 /** What the monitors page shows for each monitor (all values come from real checks). */

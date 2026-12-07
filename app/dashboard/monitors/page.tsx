@@ -46,7 +46,12 @@ async function MonitorsForUser() {
           : null,
       server:
         row.type === "server" && result
-          ? { reachable: Boolean(result.reachable), latencyMs: result.latencyMs ?? null, ports: Array.isArray(result.ports) ? result.ports : [] }
+          ? {
+              reachable: Boolean(result.reachable),
+              latencyMs: result.latencyMs ?? null,
+              ports: Array.isArray(result.ports) ? result.ports : [],
+              notFound: result.error === "dns",
+            }
           : null,
     };
   });
