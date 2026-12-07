@@ -15,7 +15,7 @@
 <g class="c">
 <ellipse cx="60" cy="128" rx="42" ry="30" fill="#eef1f8"/><rect x="66" y="104" width="12" height="8" rx="1.5" fill="#4c8dff"/>
 <circle cx="23" cy="62" r="7" fill="#c9d1e0"/><circle cx="97" cy="62" r="7" fill="#c9d1e0"/>
-<circle cx="60" cy="62" r="37" fill="#f4f6fb" stroke="#c9d1e0" stroke-width="3"/>
+<path d="M60 25 C83 25 97 39 97 58 C97 82 84 99 60 99 C36 99 23 82 23 58 C23 39 37 25 60 25Z" fill="#f4f6fb" stroke="#c9d1e0" stroke-width="3"/>
 <clipPath id="visor"><rect x="32" y="40" width="56" height="44" rx="20"/></clipPath>
 <rect x="32" y="40" width="56" height="44" rx="20" fill="#263a66"/>
 <g clip-path="url(#visor)"><g class="shine"><rect x="20" y="30" width="10" height="70" fill="#fff" opacity=".22" transform="rotate(20 25 65)"/></g></g>

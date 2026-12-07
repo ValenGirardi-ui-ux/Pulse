@@ -19,7 +19,7 @@
 <ellipse cx="60" cy="128" rx="42" ry="30" fill="#a0673a"/>
 <g class="earL"><circle cx="32" cy="38" r="11" fill="#a0673a"/><circle cx="32" cy="38" r="6" fill="#e0a874"/></g>
 <g class="earR"><circle cx="88" cy="38" r="11" fill="#a0673a"/><circle cx="88" cy="38" r="6" fill="#e0a874"/></g>
-<circle cx="60" cy="64" r="34" fill="#a0673a"/>
+<path d="M60 31 C80 30 92 42 93 58 C94 68 97 76 92 85 C85 96 72 97 60 97 C48 97 35 96 28 85 C23 76 26 68 27 58 C28 42 40 30 60 31Z" fill="#a0673a"/>
 <ellipse cx="60" cy="77" rx="14" ry="10.5" fill="#e8c49a"/>
 <g class="e"><circle cx="47" cy="58" r="5" fill="#1d1d2b"/><circle cx="48.75" cy="56.25" r="1.6" fill="#fff"/><circle cx="73" cy="58" r="5" fill="#1d1d2b"/><circle cx="74.75" cy="56.25" r="1.6" fill="#fff"/></g>
 <ellipse cx="60" cy="72" rx="5.5" ry="3.8" fill="#1d1d2b"/>

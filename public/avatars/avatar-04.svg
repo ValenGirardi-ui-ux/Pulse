@@ -14,7 +14,7 @@
 <g class="c">
 <ellipse cx="60" cy="128" rx="42" ry="30" fill="#262633"/>
 <circle cx="31" cy="37" r="11" fill="#262633"/><circle cx="89" cy="37" r="11" fill="#262633"/>
-<circle cx="60" cy="64" r="34" fill="#fff"/>
+<path d="M60 32 C82 31 95 45 94 63 C93 82 79 95 60 95 C41 95 27 82 26 63 C25 45 38 31 60 32Z" fill="#fff"/>
 <ellipse cx="46" cy="61" rx="9" ry="12" transform="rotate(30 46 61)" fill="#262633"/>
 <ellipse cx="74" cy="61" rx="9" ry="12" transform="rotate(-30 74 61)" fill="#262633"/>
 <g class="e"><circle cx="47" cy="60" r="3.6" fill="#fff"/><circle cx="73" cy="60" r="3.6" fill="#fff"/><circle cx="47.6" cy="60.4" r="2" fill="#262633"/><circle cx="72.4" cy="60.4" r="2" fill="#262633"/></g>

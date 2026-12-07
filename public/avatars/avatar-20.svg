@@ -18,7 +18,7 @@
 <ellipse cx="60" cy="128" rx="42" ry="30" fill="#ffffff"/>
 <path d="M54 40 L60 10 L66 40Z" fill="#ffd166"/><path d="M56 32 l8 -3 M57.5 24 l5.5 -2" stroke="#e0a92e" stroke-width="1.6" stroke-linecap="round"/>
 <path d="M36 46 L38 28 L50 40Z M84 46 L82 28 L70 40Z" fill="#fff"/>
-<circle cx="60" cy="66" r="31" fill="#fff"/>
+<path d="M60 35 C76 35 88 47 88 62 C88 76 85 97 60 97 C35 97 32 76 32 62 C32 47 44 35 60 35Z" fill="#fff"/>
 <circle cx="38" cy="44" r="10" fill="#ff9ad5"/><circle cx="31" cy="58" r="9" fill="#b48cff"/><circle cx="31" cy="73" r="8" fill="#7cc8ff"/><circle cx="48" cy="38" r="8" fill="#b48cff"/>
 <g class="e"><path d="M48 64 q5 5 10 0 M62 64 q5 5 10 0" stroke="#1d1d2b" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
 <circle cx="42" cy="73" r="5" fill="#ff8fa3" opacity=".45"/><circle cx="78" cy="73" r="5" fill="#ff8fa3" opacity=".45"/><path d="M55 78 q5 4.25 10 0" stroke="#1d1d2b" stroke-width="2.6" fill="none" stroke-linecap="round"/>

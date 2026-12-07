@@ -17,7 +17,7 @@
 
 <g class="c">
 <ellipse cx="60" cy="128" rx="42" ry="30" fill="#c8915a"/>
-<circle cx="60" cy="64" r="33" fill="#c8915a"/>
+<path d="M60 31 C78 30 90 40 91 56 C92 74 84 95 60 96 C36 95 28 74 29 56 C30 40 42 30 60 31Z" fill="#c8915a"/>
 <ellipse cx="72" cy="56" rx="11" ry="10" fill="#a8703f"/>
 <g class="earL"><ellipse cx="28" cy="62" rx="10" ry="20" fill="#7a4e2d"/></g>
 <g class="earR"><ellipse cx="92" cy="62" rx="10" ry="20" fill="#7a4e2d"/></g>
