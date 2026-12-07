@@ -13,6 +13,15 @@ const EXTRA_PAGES = 4;
 const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Web", "anthropic-ai", "PerplexityBot", "Google-Extended", "CCBot"];
 const AREAS: Area[] = ["Crawl access", "HTML structure", "Content", "Metadata", "Structured data", "JavaScript"];
 const penalty: Record<Severity, number> = { Critical: 30, High: 20, Warning: 15, Minor: 6 };
+/** How much each area weighs in the overall score: what AI needs most (access, content, who you are) counts more. */
+const AREA_WEIGHTS: Record<Area, number> = {
+  "Crawl access": 20,
+  Content: 25,
+  "Structured data": 20,
+  Metadata: 15,
+  "HTML structure": 10,
+  JavaScript: 10,
+};
 
 type Page = { path: string; html: string; clean: string };
 type Passed = Report["passed"][number];
@@ -443,7 +452,7 @@ export async function analyzeForLlms(url: URL): Promise<Report> {
   if (withJsonLd.length === 0) {
     checks.push({
       id: "no-structured-data",
-      severity: "Warning",
+      severity: "High",
       area: "Structured data",
       effort: "Medium",
       title: { en: "No structured data (JSON-LD)", es: "No tiene datos estructurados (JSON-LD)" },
@@ -606,7 +615,7 @@ export async function analyzeForLlms(url: URL): Promise<Report> {
   if (!hrefs.some((h) => /(about|nosotros|quienes-somos|sobre-nosotros|acerca|empresa|company|team|equipo)/.test(h))) {
     checks.push({
       id: "no-about",
-      severity: "Minor",
+      severity: "Warning",
       area: "Content",
       effort: "Low",
       title: { en: "No \"About us\" page found", es: "No se encontró una página \"Nosotros\"" },
@@ -624,7 +633,7 @@ export async function analyzeForLlms(url: URL): Promise<Report> {
   if (!hasFaq) {
     checks.push({
       id: "no-faq",
-      severity: "Minor",
+      severity: "Warning",
       area: "Content",
       effort: "Medium",
       title: { en: "No frequently asked questions", es: "No hay preguntas frecuentes" },
@@ -656,7 +665,7 @@ export async function analyzeForLlms(url: URL): Promise<Report> {
     host,
     analyzedAt: new Date().toISOString(),
     pages: pages.length,
-    score: Math.round(areaScores.reduce((sum, { score }) => sum + score, 0) / areaScores.length),
+    score: Math.round(areaScores.reduce((sum, { area, score }) => sum + score * AREA_WEIGHTS[area], 0) / areaScores.reduce((sum, { area }) => sum + AREA_WEIGHTS[area], 0)),
     areaScores,
     findings,
     passed,
