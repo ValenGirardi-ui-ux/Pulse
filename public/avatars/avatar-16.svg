@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" role="img" aria-label="Koala">
+<title>Koala</title>
+<style>.e{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.c{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.e{animation-delay:-0.95s}.c{animation-delay:-2.95s}
+.earL,.earR{transform-box:fill-box;transform-origin:80% 80%;animation:wig 3.5s ease-in-out infinite}
+.earR{transform-origin:20% 80%;animation-name:wigR}
+@keyframes wig{0%,75%,100%{transform:rotate(0)}82%{transform:rotate(-12deg)}90%{transform:rotate(6deg)}}
+@keyframes wigR{0%,75%,100%{transform:rotate(0)}82%{transform:rotate(12deg)}90%{transform:rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="120" height="120" fill="#e8f5ec"/>
+
+<g class="c">
+<ellipse cx="60" cy="128" rx="42" ry="30" fill="#9aa5b1"/>
+<g class="earL"><circle cx="28" cy="46" r="17" fill="#9aa5b1"/><circle cx="28" cy="46" r="10" fill="#efdce6"/></g>
+<g class="earR"><circle cx="92" cy="46" r="17" fill="#9aa5b1"/><circle cx="92" cy="46" r="10" fill="#efdce6"/></g>
+<circle cx="60" cy="66" r="32" fill="#9aa5b1"/>
+<g class="e"><circle cx="44" cy="58" r="4.5" fill="#1d1d2b"/><circle cx="45.575" cy="56.425" r="1.44" fill="#fff"/><circle cx="76" cy="58" r="4.5" fill="#1d1d2b"/><circle cx="77.575" cy="56.425" r="1.44" fill="#fff"/></g><circle cx="38" cy="76" r="5" fill="#ff8fa3" opacity=".45"/><circle cx="82" cy="76" r="5" fill="#ff8fa3" opacity=".45"/>
+<ellipse cx="60" cy="70" rx="8" ry="11" fill="#3c3f4a"/><ellipse cx="57.5" cy="65" rx="2" ry="3" fill="#fff" opacity=".35"/>
+<path d="M56 86 q4 3.4 8 0" stroke="#1d1d2b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</g>
+</svg>

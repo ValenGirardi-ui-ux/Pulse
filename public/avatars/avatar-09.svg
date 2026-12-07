@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" role="img" aria-label="Rana">
+<title>Rana</title>
+<style>.e{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.c{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.e{animation-delay:-0.84s}.c{animation-delay:-0.08s}
+.puff{transform-box:fill-box;transform-origin:50% 0;animation:puff 2.4s ease-in-out infinite}
+@keyframes puff{0%,60%,100%{transform:scale(1)}75%{transform:scale(1.35,1.9)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="120" height="120" fill="#fff6cc"/>
+
+<g class="c">
+<ellipse cx="60" cy="128" rx="42" ry="30" fill="#5cc46b"/>
+<g class="puff"><ellipse cx="60" cy="96" rx="15" ry="7" fill="#a6e3a1"/></g>
+<ellipse cx="60" cy="72" rx="39" ry="28" fill="#5cc46b"/>
+<circle cx="42" cy="47" r="14" fill="#5cc46b"/><circle cx="78" cy="47" r="14" fill="#5cc46b"/>
+<g class="e"><circle cx="42" cy="47" r="9.5" fill="#fff"/><circle cx="78" cy="47" r="9.5" fill="#fff"/><circle cx="43" cy="48" r="5" fill="#1d1d2b"/><circle cx="77" cy="48" r="5" fill="#1d1d2b"/><circle cx="44.5" cy="46.5" r="1.6" fill="#fff"/><circle cx="78.5" cy="46.5" r="1.6" fill="#fff"/></g>
+<circle cx="34" cy="78" r="5" fill="#ff8fa3" opacity=".45"/><circle cx="86" cy="78" r="5" fill="#ff8fa3" opacity=".45"/>
+<path d="M40 76 Q60 94 80 76" stroke="#2f7d3b" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="55" cy="67" r="1.5" fill="#2f7d3b"/><circle cx="65" cy="67" r="1.5" fill="#2f7d3b"/>
+</g>
+</svg>

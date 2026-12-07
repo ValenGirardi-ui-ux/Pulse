@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" role="img" aria-label="Zorro">
+<title>Zorro</title>
+<style>.e{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.c{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.e{animation-delay:-1.46s}.c{animation-delay:-0.82s}
+.tilt{transform-box:fill-box;transform-origin:50% 90%;animation:tilt 5s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}60%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="120" height="120" fill="#e0f4ea"/>
+
+<g class="c">
+<ellipse cx="60" cy="128" rx="42" ry="30" fill="#ef7d3c"/>
+<g class="tilt">
+<path d="M28 48 L31 12 L56 34Z" fill="#ef7d3c"/><path d="M31 22 L31 12 L39 19Z" fill="#3b2a24"/>
+<path d="M92 48 L89 12 L64 34Z" fill="#ef7d3c"/><path d="M89 22 L89 12 L81 19Z" fill="#3b2a24"/>
+<path d="M24 56 Q26 32 60 30 Q94 32 96 56 Q94 80 60 98 Q26 80 24 56Z" fill="#ef7d3c"/>
+<path d="M25 60 Q44 64 60 98 Q36 86 25 60Z M95 60 Q76 64 60 98 Q84 86 95 60Z" fill="#fff6ec"/>
+<g class="e"><circle cx="46" cy="57" r="5" fill="#1d1d2b"/><circle cx="47.75" cy="55.25" r="1.6" fill="#fff"/><circle cx="74" cy="57" r="5" fill="#1d1d2b"/><circle cx="75.75" cy="55.25" r="1.6" fill="#fff"/></g>
+<ellipse cx="60" cy="88" rx="5" ry="3.6" fill="#3b2a24"/>
+</g>
+</g>
+</svg>

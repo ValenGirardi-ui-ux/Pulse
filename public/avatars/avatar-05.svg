@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" role="img" aria-label="Oso">
+<title>Oso</title>
+<style>.e{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.c{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.e{animation-delay:-2.92s}.c{animation-delay:-1.64s}
+.earL,.earR{transform-box:fill-box;transform-origin:center;animation:pop 3s ease-in-out infinite}
+.earR{animation-delay:-1.5s}
+@keyframes pop{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.15)}}
+.paw{transform-box:fill-box;transform-origin:50% 100%;animation:wave 2.2s ease-in-out infinite}
+@keyframes wave{0%,50%,100%{transform:rotate(0)}15%,35%{transform:rotate(-18deg)}25%{transform:rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="120" height="120" fill="#fff0d6"/>
+
+<g class="c">
+<ellipse cx="60" cy="128" rx="42" ry="30" fill="#a0673a"/>
+<g class="earL"><circle cx="32" cy="38" r="11" fill="#a0673a"/><circle cx="32" cy="38" r="6" fill="#e0a874"/></g>
+<g class="earR"><circle cx="88" cy="38" r="11" fill="#a0673a"/><circle cx="88" cy="38" r="6" fill="#e0a874"/></g>
+<circle cx="60" cy="64" r="34" fill="#a0673a"/>
+<ellipse cx="60" cy="77" rx="14" ry="10.5" fill="#e8c49a"/>
+<g class="e"><circle cx="47" cy="58" r="5" fill="#1d1d2b"/><circle cx="48.75" cy="56.25" r="1.6" fill="#fff"/><circle cx="73" cy="58" r="5" fill="#1d1d2b"/><circle cx="74.75" cy="56.25" r="1.6" fill="#fff"/></g>
+<ellipse cx="60" cy="72" rx="5.5" ry="3.8" fill="#1d1d2b"/>
+<path d="M55 79 q5 4.25 10 0" stroke="#1d1d2b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<g class="paw"><ellipse cx="96" cy="100" rx="9" ry="11" fill="#8a5630"/><ellipse cx="96" cy="102" rx="4.5" ry="5" fill="#e0a874"/></g>
+</g>
+</svg>

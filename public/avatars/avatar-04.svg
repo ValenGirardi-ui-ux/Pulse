@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" role="img" aria-label="Panda">
+<title>Panda</title>
+<style>.e{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.c{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.e{animation-delay:-2.19s}.c{animation-delay:-1.23s}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="120" height="120" fill="#e2f5d3"/>
+
+<g class="c">
+<ellipse cx="60" cy="128" rx="42" ry="30" fill="#262633"/>
+<circle cx="31" cy="37" r="11" fill="#262633"/><circle cx="89" cy="37" r="11" fill="#262633"/>
+<circle cx="60" cy="64" r="34" fill="#fff"/>
+<ellipse cx="46" cy="61" rx="9" ry="12" transform="rotate(30 46 61)" fill="#262633"/>
+<ellipse cx="74" cy="61" rx="9" ry="12" transform="rotate(-30 74 61)" fill="#262633"/>
+<g class="e"><circle cx="47" cy="60" r="3.6" fill="#fff"/><circle cx="73" cy="60" r="3.6" fill="#fff"/><circle cx="47.6" cy="60.4" r="2" fill="#262633"/><circle cx="72.4" cy="60.4" r="2" fill="#262633"/></g>
+<circle cx="37" cy="74" r="5" fill="#ff8fa3" opacity=".45"/><circle cx="83" cy="74" r="5" fill="#ff8fa3" opacity=".45"/>
+<ellipse cx="60" cy="72" rx="5" ry="3.4" fill="#262633"/>
+<path d="M55 77 q5 4.25 10 0" stroke="#1d1d2b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</g>
+</svg>

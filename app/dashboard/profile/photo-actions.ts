@@ -2,6 +2,7 @@
 
 import { refresh } from "next/cache";
 import { getCurrentUser } from "@/lib/auth";
+import { isAvatar } from "@/lib/avatars";
 import { createClient } from "@/lib/supabase/server";
 
 const BUCKET = "avatars";
@@ -27,6 +28,23 @@ export async function setAvatar(path: string): Promise<{ error?: string }> {
   }
 
   await removeOtherFiles(supabase, user.id, path);
+  refresh();
+  return {};
+}
+
+/** Makes one of the built-in animated avatars the profile picture (and drops any uploaded photo). */
+export async function setPresetAvatar(url: string): Promise<{ error?: string }> {
+  const user = await getCurrentUser();
+  if (!isAvatar(url)) return { error: "invalid avatar" };
+
+  const supabase = await createClient();
+  const { error } = await supabase.from("profiles").update({ avatar_url: url }).eq("id", user.id);
+  if (error) {
+    console.error("Avatar save failed:", error);
+    return { error: error.message };
+  }
+
+  await removeOtherFiles(supabase, user.id);
   refresh();
   return {};
 }

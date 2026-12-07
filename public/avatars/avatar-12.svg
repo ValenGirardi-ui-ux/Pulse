@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" role="img" aria-label="Fantasma">
+<title>Fantasma</title>
+<style>.e{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.c{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.e{animation-delay:-3.03s}.c{animation-delay:-1.31s}
+.float{animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.shadow{transform-box:fill-box;transform-origin:center;animation:shadow 3s ease-in-out infinite}
+@keyframes shadow{50%{transform:scaleX(.75);opacity:.08}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="120" height="120" fill="#e9e4ff"/>
+
+<g>
+<ellipse class="shadow" cx="60" cy="108" rx="22" ry="4" fill="#4c2882" opacity=".15"/>
+<g class="float">
+<path d="M30 58 A30 30 0 0 1 90 58 V96 q-5 8 -10 0 q-5 -8 -10 0 q-5 8 -10 0 q-5 -8 -10 0 q-5 8 -10 0 q-5 -8 -10 0Z" fill="#fff"/>
+<g class="e"><ellipse cx="49" cy="58" rx="4.5" ry="6.5" fill="#1d1d2b"/><ellipse cx="71" cy="58" rx="4.5" ry="6.5" fill="#1d1d2b"/></g>
+<circle cx="41" cy="68" r="5" fill="#ff8fa3" opacity=".45"/><circle cx="79" cy="68" r="5" fill="#ff8fa3" opacity=".45"/>
+<ellipse cx="60" cy="72" rx="4" ry="5" fill="#1d1d2b"/>
+</g>
+</g>
+</svg>

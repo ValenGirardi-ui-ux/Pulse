@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" role="img" aria-label="León">
+<title>León</title>
+<style>.e{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.c{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.e{animation-delay:-3.14s}.c{animation-delay:-0.98s}
+.mane{transform-box:fill-box;transform-origin:center;animation:mane 3s ease-in-out infinite}
+@keyframes mane{50%{transform:scale(1.05) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="120" height="120" fill="#fff3d1"/>
+
+<g class="c">
+<ellipse cx="60" cy="128" rx="42" ry="30" fill="#f2b24c"/>
+<g class="mane"><circle cx="92.0" cy="62.0" r="13" fill="#e88234"/><circle cx="87.7" cy="78.0" r="13" fill="#d9652a"/><circle cx="76.0" cy="89.7" r="13" fill="#e88234"/><circle cx="60.0" cy="94.0" r="13" fill="#d9652a"/><circle cx="44.0" cy="89.7" r="13" fill="#e88234"/><circle cx="32.3" cy="78.0" r="13" fill="#d9652a"/><circle cx="28.0" cy="62.0" r="13" fill="#e88234"/><circle cx="32.3" cy="46.0" r="13" fill="#d9652a"/><circle cx="44.0" cy="34.3" r="13" fill="#e88234"/><circle cx="60.0" cy="30.0" r="13" fill="#d9652a"/><circle cx="76.0" cy="34.3" r="13" fill="#e88234"/><circle cx="87.7" cy="46.0" r="13" fill="#d9652a"/><circle cx="60" cy="62" r="34" fill="#e07a2e"/></g>
+<circle cx="40" cy="40" r="7" fill="#f7c26b"/><circle cx="80" cy="40" r="7" fill="#f7c26b"/>
+<circle cx="60" cy="64" r="26" fill="#f7c26b"/>
+<g class="e"><circle cx="50" cy="58" r="4.5" fill="#1d1d2b"/><circle cx="51.575" cy="56.425" r="1.44" fill="#fff"/><circle cx="70" cy="58" r="4.5" fill="#1d1d2b"/><circle cx="71.575" cy="56.425" r="1.44" fill="#fff"/></g>
+<ellipse cx="54" cy="74" rx="7" ry="5.5" fill="#fff3dc"/><ellipse cx="66" cy="74" rx="7" ry="5.5" fill="#fff3dc"/>
+<path d="M56 67 h8 l-4 4.5Z" fill="#7a3f1d"/>
+<path d="M60 71.5 v3" stroke="#7a3f1d" stroke-width="2" stroke-linecap="round"/>
+</g>
+</svg>

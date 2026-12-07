@@ -4,7 +4,8 @@ import { useRef, useState, useTransition, type ChangeEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useT } from "../../i18n";
 import { secondaryButtonClass } from "../styles";
-import { removeAvatar, setAvatar } from "./photo-actions";
+import { AVATARS } from "@/lib/avatars";
+import { removeAvatar, setAvatar, setPresetAvatar } from "./photo-actions";
 
 const MAX_MB = 15;
 const TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
@@ -34,6 +35,7 @@ export function PhotoPicker({ user }: { user: PhotoUser }) {
   const [error, setError] = useState<string | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  const [showAvatars, setShowAvatars] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const t = useT();
 
@@ -80,6 +82,17 @@ export function PhotoPicker({ user }: { user: PhotoUser }) {
     });
   }
 
+  function pickAvatar(url: string) {
+    setError(null);
+    setPreview(url);
+    startTransition(async () => {
+      const result = await setPresetAvatar(url);
+      if (result.error) setError(`${failed} (${result.error})`);
+      else setShowAvatars(false);
+      setPreview(null);
+    });
+  }
+
   function remove() {
     setError(null);
     startTransition(async () => {
@@ -104,7 +117,7 @@ export function PhotoPicker({ user }: { user: PhotoUser }) {
             {user.initial}
           </span>
         )}
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
             disabled={pending}
@@ -116,6 +129,15 @@ export function PhotoPicker({ user }: { user: PhotoUser }) {
               : photo
                 ? t("Change photo", "Cambiar foto")
                 : t("Upload photo", "Subir foto")}
+          </button>
+          <button
+            type="button"
+            disabled={pending}
+            aria-expanded={showAvatars}
+            onClick={() => setShowAvatars((open) => !open)}
+            className={`${secondaryButtonClass} disabled:opacity-60 ${showAvatars ? "border-[#4c2882]/40 text-[#4c2882]" : ""}`}
+          >
+            {t("Choose avatar", "Elegir avatar")}
           </button>
           {user.hasCustomPhoto && !pending && (
             <button
@@ -135,8 +157,32 @@ export function PhotoPicker({ user }: { user: PhotoUser }) {
           className="hidden"
         />
       </div>
+      {showAvatars && (
+        <div role="radiogroup" aria-label={t("Avatars", "Avatares")} className="mt-4 grid max-w-md grid-cols-5 gap-2.5 sm:gap-3">
+          {AVATARS.map((url, i) => {
+            const selected = photo === url;
+            return (
+              <button
+                key={url}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                aria-label={`Avatar ${i + 1}`}
+                disabled={pending}
+                onClick={() => pickAvatar(url)}
+                className={`aspect-square overflow-hidden rounded-full transition-transform hover:scale-105 disabled:cursor-wait ${
+                  selected ? "ring-2 ring-[#4c2882] ring-offset-2" : "ring-1 ring-black/[0.06]"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- animated SVG, next/image would freeze it */}
+                <img src={url} alt="" className="size-full" />
+              </button>
+            );
+          })}
+        </div>
+      )}
       <p role={error ? "alert" : undefined} className={`mt-2.5 text-xs ${error ? "text-red-600" : "text-[#8a91a3]"}`}>
-        {error ?? t(`JPG, PNG, GIF or WebP, up to ${MAX_MB} MB.`, `JPG, PNG, GIF o WebP, hasta ${MAX_MB} MB.`)}
+        {error ?? t(`JPG, PNG, GIF or WebP, up to ${MAX_MB} MB — or pick an animated avatar.`, `JPG, PNG, GIF o WebP, hasta ${MAX_MB} MB, o elegí un avatar animado.`)}
       </p>
     </div>
   );
