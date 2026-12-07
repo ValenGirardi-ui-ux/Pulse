@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" role="img" aria-label="Búho">
+<title>Búho</title>
+<style>.e{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.c{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.e{animation-delay:-4.38s}.c{animation-delay:-2.46s}
+.tilt{transform-box:fill-box;transform-origin:50% 90%;animation:tilt 6s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}35%{transform:rotate(-10deg)}55%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="120" height="120" fill="#e4e0ff"/>
+
+<g class="c">
+<ellipse cx="60" cy="128" rx="42" ry="30" fill="#8a6a4f"/>
+<g class="tilt">
+<path d="M32 44 L28 20 L48 34Z M88 44 L92 20 L72 34Z" fill="#6e523b"/>
+<ellipse cx="60" cy="66" rx="35" ry="36" fill="#8a6a4f"/>
+<path d="M44 86 q4 4 8 0 M56 90 q4 4 8 0 M68 86 q4 4 8 0" stroke="#d8c1a0" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<circle cx="45" cy="58" r="14" fill="#f2c14e"/><circle cx="75" cy="58" r="14" fill="#f2c14e"/>
+<circle cx="45" cy="58" r="11" fill="#fff"/><circle cx="75" cy="58" r="11" fill="#fff"/>
+<g class="e"><circle cx="45" cy="58" r="6" fill="#1d1d2b"/><circle cx="47.1" cy="55.9" r="1.92" fill="#fff"/><circle cx="75" cy="58" r="6" fill="#1d1d2b"/><circle cx="77.1" cy="55.9" r="1.92" fill="#fff"/></g>
+<path d="M55 68 L65 68 L60 77Z" fill="#f29a2e"/>
+</g>
+</g>
+</svg>

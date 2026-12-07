@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" role="img" aria-label="Dino">
+<title>Dino</title>
+<style>.e{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.c{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.e{animation-delay:-1.68s}.c{animation-delay:-0.16s}
+.spikes{transform-box:fill-box;transform-origin:50% 100%;animation:spk 2s ease-in-out infinite}
+@keyframes spk{50%{transform:scaleY(1.12)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="120" height="120" fill="#fff1d6"/>
+
+<g class="c">
+<ellipse cx="60" cy="128" rx="42" ry="30" fill="#6cc08f"/>
+<g class="spikes"><path d="M38 44 L36 24 L52 34Z M52 34 L60 14 L68 34Z M68 34 L84 24 L82 44Z" fill="#f6a04d"/></g>
+<circle cx="60" cy="64" r="33" fill="#6cc08f"/>
+<ellipse cx="60" cy="82" rx="21" ry="13" fill="#cfeec0"/>
+<g class="e"><circle cx="46" cy="56" r="5" fill="#1d1d2b"/><circle cx="47.75" cy="54.25" r="1.6" fill="#fff"/><circle cx="74" cy="56" r="5" fill="#1d1d2b"/><circle cx="75.75" cy="54.25" r="1.6" fill="#fff"/></g>
+<circle cx="54" cy="73" r="1.8" fill="#2f6b4a"/><circle cx="66" cy="73" r="1.8" fill="#2f6b4a"/>
+<path d="M46 81 Q60 92 74 81" stroke="#1d1d2b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<path d="M51 83.2 l2.5 4 l2.5 -2.6Z M64 85.4 l2.5 -0.4 l1.4 -3.2Z" fill="#fff"/>
+</g>
+</svg>

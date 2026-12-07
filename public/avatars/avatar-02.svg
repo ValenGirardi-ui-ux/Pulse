@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240" role="img" aria-label="Perro">
+<title>Perro</title>
+<style>.e{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.c{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.e{animation-delay:-0.73s}.c{animation-delay:-0.41s}
+.earL,.earR{transform-box:fill-box;transform-origin:50% 10%;animation:swing 2.4s ease-in-out infinite}
+.earR{animation-delay:-1.2s}
+@keyframes swing{50%{transform:rotate(9deg)}}
+.tongue{transform-box:fill-box;transform-origin:50% 0;animation:pant .8s ease-in-out infinite}
+@keyframes pant{50%{transform:scaleY(1.35)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="120" height="120" fill="#d9ecff"/>
+
+<g class="c">
+<ellipse cx="60" cy="128" rx="42" ry="30" fill="#c8915a"/>
+<circle cx="60" cy="64" r="33" fill="#c8915a"/>
+<ellipse cx="72" cy="56" rx="11" ry="10" fill="#a8703f"/>
+<g class="earL"><ellipse cx="28" cy="62" rx="10" ry="20" fill="#7a4e2d"/></g>
+<g class="earR"><ellipse cx="92" cy="62" rx="10" ry="20" fill="#7a4e2d"/></g>
+<ellipse cx="60" cy="77" rx="16" ry="12" fill="#f3dcc0"/>
+<g class="e"><circle cx="47" cy="57" r="5" fill="#1d1d2b"/><circle cx="48.75" cy="55.25" r="1.6" fill="#fff"/><circle cx="73" cy="57" r="5" fill="#1d1d2b"/><circle cx="74.75" cy="55.25" r="1.6" fill="#fff"/></g>
+<ellipse cx="60" cy="71" rx="5.5" ry="4" fill="#1d1d2b"/>
+<g class="tongue"><path d="M56 80 h8 v5 a4 4 0 0 1 -8 0Z" fill="#ff7a90"/></g>
+<path d="M60 75 v4 M60 79 q-5 4 -9 0 M60 79 q5 4 9 0" stroke="#1d1d2b" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</g>
+</svg>
