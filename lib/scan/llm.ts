@@ -164,8 +164,16 @@ export async function analyzeForLlms(url: URL): Promise<Report> {
     ),
   ]);
 
+  const seen = new Set<string>();
   const pages: Page[] = [home, ...extra]
     .filter((page): page is Fetched => Boolean(page && page.status === 200 && /<html|<body/i.test(page.body)))
+    // Several links can redirect to the same page (e.g. every private page → /login): analyze it once.
+    .filter((page) => {
+      const key = page.url.origin + page.url.pathname;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
     .map((page) => ({ path: page.url.pathname || "/", html: page.body, clean: stripNoise(page.body) }));
 
   const checks: Check[] = [];
@@ -274,7 +282,20 @@ export async function analyzeForLlms(url: URL): Promise<Report> {
   if (base.protocol === "https:") pass("Crawl access", "Served over HTTPS", "Se sirve por HTTPS");
 
   // ---------- JavaScript ----------
-  const thin = pages.filter((page) => wordCount(page.clean) < 80);
+  // A page whose text only appears with JavaScript arrives as an empty shell: an empty app root, an "enable
+  // JavaScript" notice, or almost no words. Short pages that do have their text (a login form) don't count.
+  // Login, sign-up, cart or checkout pages are short on purpose and AI doesn't need to read them.
+  const UTILITY = /\/(log-?in|sign-?in|sign-?up|register|registro|ingresar|auth|account|cuenta|cart|carrito|checkout|password|forgot-password|reset-password)(\/|$)/i;
+  const isShell = (page: Page) => {
+    const words = wordCount(page.clean);
+    if (words >= 80 || UTILITY.test(page.path)) return false;
+    return (
+      words < 25 ||
+      /<div[^>]+id\s*=\s*["']?(root|app|__next|__nuxt)["']?[^>]*>\s*<\/div>/i.test(page.html) ||
+      /<noscript[^>]*>[^<]*(enable|activ|habilit)[^<]*javascript/i.test(page.html)
+    );
+  };
+  const thin = pages.filter(isShell);
   if (thin.length > 0) {
     const words = wordCount(homePage.clean);
     checks.push({
@@ -291,8 +312,8 @@ export async function analyzeForLlms(url: URL): Promise<Report> {
         es: "La mayoría de los rastreadores de IA leen el HTML sin ejecutar JavaScript. Ven una página casi vacía.",
       },
       found: {
-        en: `${thin.length} of ${pages.length} pages have fewer than 80 words in their raw HTML (home page: ${words}).`,
-        es: `${thin.length} de ${pages.length} páginas tienen menos de 80 palabras en su HTML (página principal: ${words}).`,
+        en: `${thin.length} of ${pages.length} pages arrive almost empty in the raw HTML, without their text (home page: ${words} words).`,
+        es: `${thin.length} de ${pages.length} páginas llegan casi vacías en el HTML, sin su texto (página principal: ${words} palabras).`,
       },
       pages: thin.map((page) => page.path),
       fix: [
@@ -548,7 +569,12 @@ export async function analyzeForLlms(url: URL): Promise<Report> {
     });
   }
 
-  const articlesWithoutDates = pages.filter((page) => /<article\b/i.test(page.clean) && !/<time\b/i.test(page.clean));
+  // <article> is also used for cards, so only real articles (blog posts, news) need a date.
+  const isArticle = (page: Page) =>
+    /<meta[^>]+(property\s*=\s*["']og:type["'][^>]*content\s*=\s*["']article["']|content\s*=\s*["']article["'][^>]*property\s*=\s*["']og:type["'])/i.test(page.html) ||
+    /"@type"\s*:\s*"(Article|BlogPosting|NewsArticle)"/.test(page.html) ||
+    /\/(blog|news|noticias|articulos?|articles?|posts?|novedades)\/[^/]+/i.test(page.path);
+  const articlesWithoutDates = pages.filter((page) => isArticle(page) && !/<time\b/i.test(page.clean));
   if (articlesWithoutDates.length > 0) {
     checks.push({
       id: "no-dates",
@@ -560,7 +586,7 @@ export async function analyzeForLlms(url: URL): Promise<Report> {
         en: "Assistants prefer recent, attributable sources. A date tells them how fresh the content is.",
         es: "Los asistentes prefieren fuentes recientes y con autor. La fecha les dice qué tan actualizado está el contenido.",
       },
-      found: { en: "Pages with <article> but no <time> element.", es: "Páginas con <article> pero sin el elemento <time>." },
+      found: { en: "Article or blog pages without a <time> element.", es: "Páginas de artículos o del blog sin el elemento <time>." },
       pages: articlesWithoutDates.map((page) => page.path),
       fix: [
         { en: "Show the publish and update dates in a <time datetime=\"…\"> element.", es: "Mostrá la fecha de publicación y de actualización en un elemento <time datetime=\"…\">." },
@@ -571,7 +597,7 @@ export async function analyzeForLlms(url: URL): Promise<Report> {
 
   // ---------- Entities, trust and answers (GEO) ----------
   const ORG_TYPES = /"@type"\s*:\s*\[?\s*"(Organization|Corporation|LocalBusiness|OnlineStore|Store|Restaurant|ProfessionalService|MedicalBusiness|EducationalOrganization|NGO|Person)"/;
-  if (withJsonLd.length > 0 && !ORG_TYPES.test(homePage.html)) {
+  if (!ORG_TYPES.test(homePage.html)) {
     checks.push({
       id: "no-entity",
       severity: "Warning",
@@ -582,7 +608,10 @@ export async function analyzeForLlms(url: URL): Promise<Report> {
         en: "Without Organization or LocalBusiness data, AI has to guess who you are, what you do and where you are.",
         es: "Sin datos de Organization o LocalBusiness, la IA tiene que adivinar quién sos, qué hacés y dónde estás.",
       },
-      found: { en: "The home page has JSON-LD, but no Organization or LocalBusiness.", es: "La página principal tiene JSON-LD, pero no Organization ni LocalBusiness." },
+      found:
+        withJsonLd.length > 0
+          ? { en: "The home page has JSON-LD, but no Organization or LocalBusiness.", es: "La página principal tiene JSON-LD, pero no Organization ni LocalBusiness." }
+          : { en: "The home page has no Organization or LocalBusiness data.", es: "La página principal no tiene datos de Organization ni LocalBusiness." },
       pages: [homePage.path],
       fix: [{ en: "Add an Organization (or LocalBusiness) block with name, URL, logo, contact and sameAs links to your profiles.", es: "Agregá un bloque Organization (o LocalBusiness) con nombre, URL, logo, contacto y links sameAs a tus perfiles." }],
     });

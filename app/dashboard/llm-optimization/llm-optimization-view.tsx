@@ -281,17 +281,62 @@ function Progress({ step }: { step: number }) {
   );
 }
 
+/** Finding id → the analysis (its analyzedAt) in which the user marked it as fixed. Kept per site in this browser. */
+type FixedMarks = Record<string, string>;
+
+const marksKey = (host: string) => `pulse.llm-fixed.${host}`;
+
+/**
+ * Reads the saved marks for this report. A mark made on an earlier analysis whose finding is gone was really
+ * fixed, so it's dropped; one whose finding still shows up comes back as pending, flagged as "still there".
+ */
+function loadMarks(report: Report): { marks: FixedMarks; stillThere: string[] } {
+  let saved: FixedMarks = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(marksKey(report.host)) ?? "{}") as FixedMarks;
+  } catch {}
+  const present = new Set(report.findings.map((finding) => finding.id));
+  const marks: FixedMarks = {};
+  const stillThere: string[] = [];
+  for (const [id, markedOn] of Object.entries(saved)) {
+    if (!present.has(id)) continue;
+    if (markedOn === report.analyzedAt) marks[id] = markedOn;
+    else stillThere.push(id);
+  }
+  return { marks, stillThere };
+}
+
 function ReportView({ report, onAsk }: { report: Report; onAsk: (text: string) => void }) {
   const t = useT();
   const lang = useLang();
   const findings = report.findings.map((finding) => localizeFinding(finding, lang));
   const [filter, setFilter] = useState<"All" | Area>("All");
-  const [openId, setOpenId] = useState<string | null>(findings[0]?.id ?? null);
+  const [{ marks, stillThere }, setSaved] = useState(() => loadMarks(report));
+  const pending = findings.filter((finding) => !marks[finding.id]);
+  const fixed = findings.filter((finding) => marks[finding.id]);
+  const [openId, setOpenId] = useState<string | null>(pending[0]?.id ?? null);
 
-  const visible = findings.filter((finding) => filter === "All" || finding.area === filter);
+  useEffect(() => {
+    try {
+      localStorage.setItem(marksKey(report.host), JSON.stringify(marks));
+    } catch {}
+  }, [marks, report.host]);
+
+  function toggleFixed(id: string) {
+    setSaved(({ marks: current, stillThere: back }) => {
+      const next = { ...current };
+      if (next[id]) delete next[id];
+      else next[id] = report.analyzedAt;
+      return { marks: next, stillThere: back.filter((other) => other !== id) };
+    });
+    setOpenId(null);
+  }
+
+  const visible = pending.filter((finding) => filter === "All" || finding.area === filter);
+  const visibleFixed = fixed.filter((finding) => filter === "All" || finding.area === filter);
   const counts = severityOrder.map((severity) => ({
     severity,
-    n: findings.filter((finding) => finding.severity === severity).length,
+    n: pending.filter((finding) => finding.severity === severity).length,
   }));
   const tone = scoreTone(report.score);
 
@@ -376,7 +421,7 @@ function ReportView({ report, onAsk }: { report: Report; onAsk: (text: string) =
       <div className="space-y-8">
         <div className="flex flex-wrap gap-1.5">
           {(["All", ...areas] as const).map((name) => {
-            const count = name === "All" ? findings.length : findings.filter((f) => f.area === name).length;
+            const count = name === "All" ? pending.length : pending.filter((f) => f.area === name).length;
             const active = filter === name;
             return (
               <button
@@ -396,6 +441,25 @@ function ReportView({ report, onAsk }: { report: Report; onAsk: (text: string) =
             );
           })}
         </div>
+
+        {fixed.length > 0 && (
+          <p className="flex items-center gap-2 text-[13px] text-[#5b6478]">
+            <IconCheck className="size-3.5 shrink-0 text-emerald-500" />
+            {t(
+              `You marked ${fixed.length} of ${findings.length} as fixed. Analyze again to confirm they're gone.`,
+              `Marcaste ${fixed.length} de ${findings.length} como arreglados. Analizá de nuevo para confirmar que ya no aparecen.`,
+            )}
+          </p>
+        )}
+
+        {stillThere.length > 0 && (
+          <p role="status" className="rounded-xl bg-amber-50 px-4 py-3 text-[13px] leading-5 text-amber-800">
+            {t(
+              `You marked ${stillThere.length === 1 ? "1 finding" : `${stillThere.length} findings`} as fixed, but this analysis still finds ${stillThere.length === 1 ? "it" : "them"}. ${stillThere.length === 1 ? "It's" : "They're"} back in the list, labeled “Still there”.`,
+              `Marcaste ${stillThere.length === 1 ? "1 problema" : `${stillThere.length} problemas`} como ${stillThere.length === 1 ? "arreglado" : "arreglados"}, pero este análisis ${stillThere.length === 1 ? "lo sigue encontrando" : "los sigue encontrando"}. ${stillThere.length === 1 ? "Volvió" : "Volvieron"} a la lista con la etiqueta “Sigue apareciendo”.`,
+            )}
+          </p>
+        )}
 
         {visible.length === 0 && <p className="text-[13px] text-[#8a91a3]">
             {t("No findings in this area. Nice work.", "No hay hallazgos en esta área. ¡Buen trabajo!")}
@@ -419,12 +483,37 @@ function ReportView({ report, onAsk }: { report: Report; onAsk: (text: string) =
                     open={openId === finding.id}
                     onToggle={() => setOpenId(openId === finding.id ? null : finding.id)}
                     onAsk={() => onAsk(t(`How do I fix "${finding.title}" on my site?`, `¿Cómo arreglo "${finding.title}" en mi sitio?`))}
+                    stillThere={stillThere.includes(finding.id)}
+                    onToggleFixed={() => toggleFixed(finding.id)}
                   />
                 ))}
               </ul>
             </section>
           );
         })}
+
+        {visibleFixed.length > 0 && (
+          <section>
+            <h2 className="mb-2.5 flex items-center gap-2 text-xs font-medium text-[#5b6478]">
+              <IconCheck className="size-3 text-emerald-500" />
+              {t("Marked as fixed", "Marcados como arreglados")}
+              <span className="font-mono text-[11px] text-[#9aa1b2]">{visibleFixed.length}</span>
+            </h2>
+            <ul className={`overflow-hidden ${card}`}>
+              {visibleFixed.map((finding) => (
+                <FindingRow
+                  key={finding.id}
+                  finding={finding}
+                  open={openId === finding.id}
+                  onToggle={() => setOpenId(openId === finding.id ? null : finding.id)}
+                  onAsk={() => onAsk(t(`How do I fix "${finding.title}" on my site?`, `¿Cómo arreglo "${finding.title}" en mi sitio?`))}
+                  fixed
+                  onToggleFixed={() => toggleFixed(finding.id)}
+                />
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
 
       <section>
@@ -550,11 +639,17 @@ function FindingRow({
   open,
   onToggle,
   onAsk,
+  fixed = false,
+  stillThere = false,
+  onToggleFixed,
 }: {
   finding: Finding;
   open: boolean;
   onToggle: () => void;
   onAsk: () => void;
+  fixed?: boolean;
+  stillThere?: boolean;
+  onToggleFixed: () => void;
 }) {
   const t = useT();
   return (
@@ -563,10 +658,18 @@ function FindingRow({
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="group flex w-full items-center gap-4 px-4 py-3.5 text-left transition-colors hover:bg-[#fafafb]"
+        className={`group flex w-full items-center gap-4 px-4 py-3.5 text-left transition-colors hover:bg-[#fafafb] ${fixed ? "opacity-60" : ""}`}
       >
+        {fixed && <IconCheck className="size-3.5 shrink-0 text-emerald-500" />}
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[13px] font-medium">{finding.title}</span>
+          <span className="flex min-w-0 items-center gap-2">
+            <span className={`truncate text-[13px] font-medium ${fixed ? "line-through decoration-[#9aa1b2]" : ""}`}>{finding.title}</span>
+            {stillThere && (
+              <span className="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700">
+                {t("Still there", "Sigue apareciendo")}
+              </span>
+            )}
+          </span>
           <span className="mt-0.5 block truncate text-xs text-[#8a91a3]">{finding.why}</span>
         </span>
         <span className="hidden w-28 shrink-0 text-xs text-[#5b6478] md:block">{t(finding.area)}</span>
@@ -621,14 +724,29 @@ function FindingRow({
 
               {finding.code && <CodeBlock {...finding.code} />}
 
-              <button
-                type="button"
-                onClick={onAsk}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#4c2882] px-3 text-xs font-medium text-white transition-colors hover:bg-[#5a3196]"
-              >
-                <IconSpark className="size-3" />
-                {t("Ask Pulse about this", "Preguntale a Pulse sobre esto")}
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={onAsk}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#4c2882] px-3 text-xs font-medium text-white transition-colors hover:bg-[#5a3196]"
+                >
+                  <IconSpark className="size-3" />
+                  {t("Ask Pulse about this", "Preguntale a Pulse sobre esto")}
+                </button>
+                <button
+                  type="button"
+                  onClick={onToggleFixed}
+                  aria-pressed={fixed}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors ${
+                    fixed
+                      ? "border-[#d9dce6] bg-white text-[#5b6478] hover:border-[#c9cedd] hover:text-[#0f1a2e]"
+                      : "border-emerald-200 bg-emerald-50 text-emerald-700 hover:border-emerald-300 hover:bg-emerald-100"
+                  }`}
+                >
+                  <IconCheck className="size-3" />
+                  {fixed ? t("Mark as not fixed", "Desmarcar") : t("Mark as fixed", "Marcar como arreglado")}
+                </button>
+              </div>
             </div>
           </div>
         </div>
