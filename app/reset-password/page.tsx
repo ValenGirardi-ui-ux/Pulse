@@ -22,7 +22,7 @@ export default function ResetPasswordPage() {
       >
         <T en="Close" es="Cerrar" />
       </Link>
-      <main className="mx-auto flex min-h-screen w-full max-w-[27rem] flex-col items-center justify-center px-5 py-8">
+      <main className="mx-auto flex min-h-screen w-full max-w-[27rem] flex-col items-center justify-start px-5 pt-24 pb-10 sm:justify-center sm:py-8">
         <h1 className="text-center text-3xl font-semibold tracking-tight sm:text-2xl">
           <T en="Choose a new password" es="Elegí una contraseña nueva" />
         </h1>

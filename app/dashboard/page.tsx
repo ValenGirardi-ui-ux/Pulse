@@ -177,11 +177,11 @@ async function Overview() {
             href="/dashboard/issues"
             className="group rounded-2xl border border-black/[0.07] bg-white px-4 py-3.5 shadow-[0_8px_24px_rgba(15,26,46,0.08)] transition-[border-color,box-shadow] hover:border-[#4c2882]/20 hover:shadow-[0_12px_32px_rgba(15,26,46,0.12)]"
           >
-            <div className="flex items-center justify-between">
-              <span className="truncate text-[13px] font-medium">
+            <div className="flex items-start justify-between gap-2">
+              <span className="min-w-0 text-[13px] font-medium leading-snug">
                 <T en={categoryLabels[category.name].en} es={categoryLabels[category.name].es} />
               </span>
-              <span className="font-mono text-lg font-medium tracking-tight">{category.score ?? "—"}</span>
+              <span className="shrink-0 font-mono text-lg leading-none font-medium tracking-tight">{category.score ?? "—"}</span>
             </div>
             <p className="mt-1 flex items-center gap-2 text-xs text-[#8a91a3]">
               <span className={`size-1.5 rounded-full ${category.score === null ? "bg-[#c9cedd]" : dot[toneFor(category.score)]}`} />

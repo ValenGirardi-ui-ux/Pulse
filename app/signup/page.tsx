@@ -29,7 +29,7 @@ export default function SignupPage({ searchParams }: PageProps<"/signup">) {
       >
         <T en="Close" es="Cerrar" />
       </Link>
-      <main className="mx-auto flex min-h-screen w-full max-w-[27rem] flex-col items-center justify-center px-5 py-8 sm:py-6">
+      <main className="mx-auto flex min-h-screen w-full max-w-[27rem] flex-col items-center justify-start px-5 pt-20 pb-10 sm:justify-center sm:py-6">
         <h1 className="text-3xl font-semibold sm:text-2xl tracking-tight">
           <T en="Create your account" es="Creá tu cuenta" />
         </h1>

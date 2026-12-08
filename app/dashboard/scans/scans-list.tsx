@@ -65,8 +65,9 @@ export function ScansList({ scans }: { scans: ScanView[] }) {
                       type="button"
                       onClick={() => setOpenId(open ? null : scan.id)}
                       aria-expanded={open}
-                      className="group flex w-full items-center gap-4 px-4 py-3.5 text-left transition-colors hover:bg-[#fafafb]"
+                      className="group flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#fafafb] sm:gap-4"
                     >
+                      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 sm:flex-nowrap sm:gap-x-4">
                       <span className="w-12 shrink-0 font-mono text-[13px]">{scan.time}</span>
                       <span className="w-20 shrink-0">
                         <span
@@ -77,7 +78,8 @@ export function ScansList({ scans }: { scans: ScanView[] }) {
                           {scan.source === "manual" ? t("Manual") : t("Scheduled")}
                         </span>
                       </span>
-                      <span className="min-w-0 flex-1 truncate text-[13px] text-[#5b6478]">{summary(scan, t)}</span>
+                      <span className="w-full truncate text-[13px] text-[#5b6478] sm:w-auto sm:min-w-0 sm:flex-1">{summary(scan, t)}</span>
+                      </span>
                       <span className="hidden w-20 shrink-0 font-mono text-[11px] text-[#8a91a3] sm:block">
                         {scan.pages} {t("pages", "páginas")}
                       </span>

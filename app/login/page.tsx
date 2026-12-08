@@ -24,7 +24,7 @@ export default function LoginPage() {
       >
         <T en="Close" es="Cerrar" />
       </Link>
-      <main className="mx-auto flex min-h-screen w-full max-w-[27rem] flex-col items-center justify-center px-5 py-8">
+      <main className="mx-auto flex min-h-screen w-full max-w-[27rem] flex-col items-center justify-start px-5 pt-24 pb-10 sm:justify-center sm:py-8">
         <h1 className="text-3xl font-semibold sm:text-2xl tracking-tight">
           <T en="Log in" es="Iniciar sesión" />
         </h1>

@@ -391,8 +391,8 @@ function ReportView({ report, onAsk }: { report: Report; onAsk: (text: string) =
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="truncate text-[13px] font-medium">{t(area)}</span>
-                <span className="font-mono text-[13px] font-medium">{score}</span>
+                <span className="min-w-0 text-[13px] leading-snug font-medium">{t(area)}</span>
+                <span className="shrink-0 font-mono text-[13px] font-medium">{score}</span>
               </div>
               <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-[#f1f2f6]">
                 <div className={`h-full rounded-full ${scoreTone(score).dot}`} style={{ width: `${score}%` }} />
